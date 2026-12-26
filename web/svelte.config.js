@@ -1,5 +1,9 @@
-import adapter from '@sveltejs/adapter-node'
+import nodeAdapter from '@sveltejs/adapter-node'
+import staticAdapter from '@sveltejs/adapter-static'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
+
+// Set only by the GitHub Pages workflow, e.g. /cgt. Docker builds leave it empty.
+const pagesBase = process.env.PAGES_BASE_PATH ?? ''
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -7,7 +11,9 @@ const config = {
 	// for more information about preprocessors
 	preprocess: vitePreprocess(),
 	kit: {
-		adapter: adapter(),
+		// strict is off because the unused /api stub can't be part of a static site
+		adapter: pagesBase ? staticAdapter({ strict: false }) : nodeAdapter(),
+		paths: { base: pagesBase },
 		alias: {
 			$routes: './src/routes'
 			// $components: './src/lib/components',

@@ -4,6 +4,8 @@
 
 Upload your broker trade history and get realised capital gains, cost bases, holdings and dividends, ready for tax time.
 
+**[Try it live](https://min-kim-careers.github.io/cgt/)** (click **Try sample data**, no files needed)
+
 ![Demo](./assets/demo.gif)
 
 ## Why
@@ -29,7 +31,7 @@ Requires Docker. No keys needed.
 ```bash
 docker compose -f compose.dev.yml up --build
 ```
-Open http://localhost:8081. The sample exports in `samples/` can be uploaded to try it.
+Open http://localhost:8081. Click **Try sample data**, or upload the sample exports in `web/static/samples/`.
 
 Type check:
 ```bash

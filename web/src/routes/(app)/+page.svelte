@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths'
 	import Button from '$lib/components/button.svelte'
 	import { runCGT } from '$lib/helpers/cgt'
 	import { exportToXlsx } from '$lib/helpers/export'
@@ -66,6 +67,29 @@
 		}
 	}
 
+	async function fetchSample(name: string) {
+		const res = await fetch(asset(`/samples/${name}`))
+		if (!res.ok) throw new Error(`Could not load ${name}`)
+		return new File([await res.blob()], name)
+	}
+
+	async function trySampleData() {
+		loading = true
+		try {
+			const [beta, activity, income] = await Promise.all(
+				['betashares-activity.csv', 'stake-activity.xlsx', 'stake-income.xlsx'].map(fetchSample)
+			)
+			betaFiles = [beta]
+			stakeActivityFiles = [activity]
+			stakeIncomeFiles = [income]
+		} catch (e) {
+			toast.error(String(e))
+			loading = false
+			return
+		}
+		await processTrades()
+	}
+
 	function downloadResults() {
 		if (!result) return
 		exportToXlsx(result.cgt, result.portfolio, result.dividends)
@@ -123,6 +147,10 @@
 	</section>
 
 	<section class="flex w-full justify-end gap-2">
+		<Button onclick={trySampleData} disabled={loading} class="px-3 whitespace-nowrap">
+			Try sample data
+		</Button>
+
 		<Button
 			onclick={() => {
 				resetResult()
