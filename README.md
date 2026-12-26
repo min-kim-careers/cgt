@@ -13,14 +13,14 @@ Working out capital gains from broker exports by hand is error-prone. Sells have
 
 ## How it works
 - **Lot matching.** Each sell is matched against buy lots by FIFO, LIFO or HIFO, which you choose. Partly used lots carry forward.
-- **Split adjustment.** Lots bought before a split are rescaled (quantity × ratio, price ÷ ratio), so cost bases stay correct.
+- **Split adjustment.** Lots bought before a split are rescaled (quantity × ratio, price ÷ ratio), so cost bases stay correct. The calculation code handles this and is tested, but the page can't take split data yet.
 - **Multi-file upload.** Exports from several periods are normalised, merged and sorted before calculation.
 - **Export.** Download the CGT, portfolio and dividend tables.
 
 ## Key design decisions
 | Decision | Why | Trade-off |
 |---|---|---|
-| All calculation runs in the browser | Trade history is sensitive, and none of it leaves your machine | No saved history between sessions |
+| All calculation runs in the browser | Trade history is sensitive, and none of it leaves your machine | Only the last result is saved, in your own browser |
 | Matching method is user-selectable | Different methods produce different tax outcomes | More states to test |
 
 ## Stack
@@ -40,4 +40,4 @@ docker compose -f compose.dev.yml exec cgt_dev_web-service pnpm check
 
 ## What I'd improve next
 - Apply the 50% CGT discount for assets held more than 12 months
-- Unit tests for the lot-matching logic
+- Let users enter stock splits on the page
