@@ -1,6 +1,7 @@
 import type { CGTResult } from '$lib/types'
 
-const key = 'result'
+// Bump the version when CGTResult changes, so old saved results are ignored.
+const key = 'result-v2'
 
 export function resetResult() {
 	localStorage.removeItem(key)

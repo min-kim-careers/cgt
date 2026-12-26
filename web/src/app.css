@@ -166,3 +166,11 @@ html {
 		}
 	}
 }
+
+@layer base {
+	th,
+	td {
+		padding-right: 0.75rem;
+		white-space: nowrap;
+	}
+}

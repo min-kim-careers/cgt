@@ -10,17 +10,21 @@
 		sortTradesByDate
 	} from '$lib/helpers/normalise'
 	import { persistResult, resetResult, restoreResult } from '$lib/helpers/persist-result'
-	import type { CGTMethod, Trade } from '$lib/types'
+	import { taxByYear } from '$lib/helpers/tax'
+	import type { CGTMethod, Split, Trade } from '$lib/types'
 	import CgtTable from '$routes/(app)/components/cgt-table.svelte'
 	import DivTable from '$routes/(app)/components/div-table.svelte'
 	import FileInput from '$routes/(app)/components/file-input.svelte'
 	import PortfolioTable from '$routes/(app)/components/portfolio-table.svelte'
+	import SplitsInput from '$routes/(app)/components/splits-input.svelte'
+	import TaxTable from '$routes/(app)/components/tax-table.svelte'
 	import { onMount } from 'svelte'
 	import toast from 'svelte-french-toast'
 
 	let betaFiles: File[] = []
 	let stakeActivityFiles: File[] = []
 	let stakeIncomeFiles: File[] = []
+	let splits: Split[] = []
 
 	let loading = false
 	let result: ReturnType<typeof runCGT> | null = null
@@ -57,7 +61,7 @@
 
 			if (!trades.length) throw new Error('No trades processed')
 
-			result = runCGT(sortTradesByDate(trades), [])
+			result = runCGT(sortTradesByDate(trades), splits)
 
 			persistResult(result)
 		} catch (e) {
@@ -146,6 +150,8 @@
 		</div>
 	</section>
 
+	<SplitsInput bind:splits />
+
 	<section class="flex w-full justify-end gap-2">
 		<Button onclick={trySampleData} disabled={loading} class="px-3 whitespace-nowrap">
 			Try sample data
@@ -213,6 +219,8 @@
 		</section>
 
 		<section class="w-full space-y-4">
+			<TaxTable years={taxByYear(cgt)} />
+
 			<CgtTable {cgt} {activeMethod} />
 
 			<DivTable {dividends} />

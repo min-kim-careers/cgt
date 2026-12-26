@@ -20,7 +20,7 @@ function normaliseDate(val: unknown, fmt: string): Date {
 	return d
 }
 
-function normaliseSymbol(val: string): string {
+export function normaliseSymbol(val: string): string {
 	const s = val.trim().toUpperCase()
 	return s.includes(':') ? s : `${s}:AU`
 }

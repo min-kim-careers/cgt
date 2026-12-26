@@ -18,6 +18,20 @@ export interface CGTRow {
 	proceeds: number
 	cost_base: number
 	realised_pnl: number
+	// realised_pnl split for tax: discountable_gain + other_gain - loss
+	discountable_gain: number
+	other_gain: number
+	loss: number
+}
+
+export interface TaxYearRow {
+	year: string
+	gains: number
+	losses_applied: number
+	discount: number
+	// null when the year falls under rules the app doesn't support
+	net_capital_gain: number | null
+	losses_carried_forward: number
 }
 
 export interface PortfolioRow {

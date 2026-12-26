@@ -1,4 +1,13 @@
-import type { CGTMethod, CGTResult, CGTRow, DividendRow, Lot, PortfolioRow, Split, Trade } from '$lib/types'
+import type {
+	CGTMethod,
+	CGTResult,
+	CGTRow,
+	DividendRow,
+	Lot,
+	PortfolioRow,
+	Split,
+	Trade
+} from '$lib/types'
 
 const EPS = 1e-9
 
@@ -29,29 +38,53 @@ function pickLot(lots: Lot[], method: CGTMethod): number {
 	return best
 }
 
+// The CGT discount needs 12 full months, not counting the day of purchase or the day of sale.
+function heldOver12Months(bought: Date, sold: Date): boolean {
+	const anniversary = new Date(bought)
+	anniversary.setFullYear(anniversary.getFullYear() + 1)
+	return sold > anniversary
+}
+
 function sellFromLots(sell: Trade, lots: Lot[], method: CGTMethod): CGTRow {
 	let remaining = sell.quantity
 	let cost_base = 0
+	let discountable_gain = 0
+	let other_gain = 0
+	let loss = 0
+
+	// brokerage on disposal reduces capital proceeds
+	const proceeds = sell.gross - sell.brokerage
+	const unitProceeds = sell.quantity > 0 ? proceeds / sell.quantity : 0
 
 	while (remaining > EPS && lots.length > 0) {
 		const i = pickLot(lots, method)
 		const lot = lots[i]
 		const take = Math.min(lot.quantity, remaining)
 		cost_base += take * lot.price
+
+		const gain = take * (unitProceeds - lot.price)
+		if (gain < 0) loss -= gain
+		else if (heldOver12Months(lot.date, sell.trade_date)) discountable_gain += gain
+		else other_gain += gain
+
 		lot.quantity -= take
 		remaining -= take
 		if (lot.quantity <= EPS) lots.splice(i, 1)
 	}
 
-	// brokerage on disposal reduces capital proceeds
-	const proceeds = sell.gross - sell.brokerage
+	// sold more than was bought: the rest has no known cost or purchase date
+	if (remaining > EPS) other_gain += remaining * unitProceeds
+
 	return {
 		trade_date: sell.trade_date,
 		symbol: sell.symbol,
 		quantity_sold: sell.quantity,
 		proceeds: round(proceeds),
 		cost_base: round(cost_base),
-		realised_pnl: round(proceeds - cost_base)
+		realised_pnl: round(proceeds - cost_base),
+		discountable_gain: round(discountable_gain),
+		other_gain: round(other_gain),
+		loss: round(loss)
 	}
 }
 
