@@ -4,7 +4,7 @@
 
 Upload your broker trade history and get realised capital gains, cost bases, holdings and dividends, ready for tax time.
 
-**[Try it live](https://min-kim-careers.github.io/cgt/)** (click **Try sample data**, no files needed)
+**[Try it live](https://aussie-cgt.pages.dev/)** (click **Try sample data**, no files needed)
 
 ![Demo](./assets/demo.gif)
 
