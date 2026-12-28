@@ -55,27 +55,13 @@ services:
       # - BETTER_AUTH_URL=http://192.168.8.103:8081
       # - API_URL=http://cgt_dev_api-service:8000
       - PUBLIC_APP_TITLE=CGTify
+    ports:
+      - 8081:5173
     volumes:
       - ./web:/app
     networks:
       - web-network
-      - gateway-network
       # - backend-network
-
-  cgt_dev_gateway-service:
-    container_name: cgt_dev_gateway-container
-    image: nginx:latest
-    restart: always
-    ports:
-      - 8081:8081
-    environment:
-      - HOST=192.168.8.103
-      - PORT=8081
-      - WEB_SERVICE=cgt_dev_web-service:5173
-    volumes:
-      - ./gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro
-    networks:
-      - gateway-network
 
 # volumes:
 #   db-data:
@@ -83,6 +69,5 @@ services:
 #   pip:
 
 networks:
-  gateway-network:
   web-network:
   # backend-network:
