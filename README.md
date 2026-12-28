@@ -35,7 +35,7 @@ The matching method changes the result a lot. These are the net capital gains fo
 | Matching method is user-selectable | Different methods produce different tax outcomes | More states to test |
 
 ## Stack
-SvelteKit (Svelte 5) · TypeScript · Tailwind · shadcn · Docker · nginx · Cloudflare Tunnel
+SvelteKit (Svelte 5) · TypeScript · Tailwind · shadcn · Docker
 
 ## Run locally
 Requires Docker. No keys needed.
