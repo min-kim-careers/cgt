@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/min-kim-careers/cgt/actions/workflows/test.yml/badge.svg)](https://github.com/min-kim-careers/cgt/actions/workflows/test.yml)
 
-Upload your broker trade history and get realised capital gains, cost bases, holdings and dividends, ready for tax time.
+Upload your Betashares or Stake trade history and get realised capital gains, cost bases, holdings and dividends, ready for tax time.
 
 **[Try it live](https://aussie-cgt.pages.dev/)** (Australia only. Click **Try sample data**, no files needed)
 
@@ -17,7 +17,7 @@ Working out capital gains from broker exports by hand is error-prone. Sells have
 - **Lot matching.** Each sell is matched against buy lots by FIFO, LIFO or HIFO, which you choose. Partly used lots carry forward.
 - **Split adjustment.** Lots bought before a split are rescaled (quantity × ratio, price ÷ ratio), so cost bases stay correct. Enter splits on the page, because broker exports leave them out.
 - **Tax by financial year.** Losses come off gains first, starting with gains that don't get the CGT discount. The 50% discount then applies to shares held for more than 12 months, and unused losses carry forward.
-- **Multi-file upload.** Exports from several periods are normalised, merged and sorted before calculation.
+- **Two brokers, many files.** Betashares CSV and Stake activity and income (XLSX) exports are converted to one format, merged and sorted before calculation.
 - **Export.** Download the CGT, tax year, portfolio and dividend tables.
 
 The matching method changes the result a lot. These are the net capital gains for the same sample trades:
