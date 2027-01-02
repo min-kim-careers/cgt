@@ -25,3 +25,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile # fail if the lockfile is out of date
       - run: pnpm test
+
+  # Cloudflare misses GitHub's push notices, so start its build from here
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -o /dev/null -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
